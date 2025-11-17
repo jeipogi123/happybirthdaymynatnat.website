@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Birthday Mynatnat 💖</title>
+<style>
+  * { box-sizing: border-box; font-family: "Poppins", sans-serif; }
+  body { margin: 0; background: #ff9db5; overflow-y: auto; }
+
+  .heart { position: fixed; bottom: -10px; font-size: 20px; animation: rise 6s infinite ease-in; opacity: 0.8; pointer-events:none; }
+  @keyframes rise { 0%{transform:translateY(0);opacity:1;}100%{transform:translateY(-110vh);opacity:0;} }
+
+  .intro { position:fixed;top:0;left:0;width:100%;height:100%;background:#ffd6dc;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;z-index:100;transition: opacity 1s; }
+  .intro h1 { font-size:1.4rem;color:#b30059;padding:10px 25px; z-index:101; }
+  .circle-btn { width:100px;height:100px;border-radius:50%;background:white;border:none;cursor:pointer;transition:transform 1.5s ease-in-out; z-index:101; position:relative; }
+  .circle-btn.expand { transform:scale(40);background:#ff9db5; }
+
+  .main { opacity:0;transition:1.5s;text-align:center;color:white; display:flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top:20px; }
+  .birthday-text { font-size:2.8rem;margin-top:20px;text-shadow:0 3px 10px rgba(0,0,0,0.4);animation: glow 2s infinite alternate; }
+  @keyframes glow { 0%{text-shadow:0 0 10px #ff4d6d;}100%{text-shadow:0 0 25px #ff1e4d;} }
+
+  h2 { margin-top:35px;font-size:1.8rem;opacity:0;transition:.8s; }
+
+  .album { display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:20px;opacity:0;transition:.8s;align-items:flex-start;padding-bottom:40px; }
+  .photo { width:140px;height:140px;border-radius:14px;background:#ffccd5;overflow:hidden; }
+  .photo img { width:100%;height:100%;object-fit:cover; }
+  
+  /* Make videos match photo size */
+  video {
+    width: 1000px;
+    height: 500px;
+    border-radius: 14px;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.14);
+  }
+
+  button.next { margin-top:30px;background:#ff4d6d;color:white;border:none;padding:12px 35px;border-radius:30px;cursor:pointer;font-size:1rem;transition:0.3s; }
+  button.next:hover { background:#ff1e4d; }
+
+  canvas { position:fixed;top:0;left:0;z-index:5;pointer-events:none; }
+
+  #vowWrapper { display:flex;gap:20px;justify-content:center;align-items:flex-start;flex-wrap:wrap;margin-top:10px; max-width:1000px; }
+  .vowBox { background:white;color:#333;padding:20px;border-radius:15px;max-width:380px;width:90%;box-shadow:0 8px 40px rgba(0,0,0,0.14);white-space:pre-line;line-height:1.45;font-size:1rem; overflow-y:auto; max-height:500px; }
+  #vowTitle { font-size:1.4rem;margin-bottom:10px;color:#ff4d6d;font-weight:700; }
+
+  #essayBox { background:white;color:#333;padding:20px;border-radius:15px;width:90%;max-width:800px;box-shadow:0 8px 40px rgba(0,0,0,0.14);margin-top:20px; white-space:pre-line; line-height:1.5; font-size:1rem; overflow-y:auto; max-height:500px; }
+
+  @media(max-width:520px){ .birthday-text{font-size:1.8rem;} .photo, video{width:110px;height:110px;} }
+</style>
+</head>
+<body>
+
+<div id="hearts"></div>
+
+<div class="intro" id="intro">
+  <h1>I know this is nothing, but I made you a simple birthday gift<br>since I have nothing to give you, my lady 💌</h1>
+  <button class="circle-btn" id="circleBtn"></button>
+</div>
+
+<div class="main" id="main">
+  <div class="birthday-text">🎉 Happy Birthday, MyNatNat 💖</div>
+  <h2 id="albumTitle"></h2>
+  <div class="album" id="albumContainer"></div>
+  <button class="next" id="nextBtn">Next Memories ➜</button>
+</div>
+
+<canvas id="confettiCanvas"></canvas>
+<audio id="song" src="mynatnat.mp3"></audio>
+
+<script>
+const intro=document.getElementById('intro');
+const circleBtn=document.getElementById('circleBtn');
+const main=document.getElementById('main');
+const albumTitle=document.getElementById('albumTitle');
+const albumContainer=document.getElementById('albumContainer');
+const nextBtn=document.getElementById('nextBtn');
+const song=document.getElementById('song');
+
+function playSong(){ try{song.currentTime=44;}catch(e){} song.play().catch(()=>{}); }
+
+let albumIndex=0;
+const albums=[
+  { title:"these are the memories that I kept", photos:["Screenshot_20250923-184241.png","Screenshot_20250923-184241.png","RobloxScreenShot20250604_014455475.png","Screenshot_20250923-184231.png","jei.webp" ] },
+  { title:"sorry if they are bit messy mybabyy", photos:["RobloxScreenShot20250604_010827969.png","RobloxScreenShot20250604_011119390.png","RobloxScreenShot20250604_014503973.png","RobloxScreenShot20250604_004139949.png","RobloxScreenShot20250604_010831588.png"] },
+  { title:"but soon", photos:["IMG_20251117_103847_188.jpg","IMG_20251117_102146_933.jpg","IMG_20251117_102424_944.jpg","IMG_20251117_102354_890.jpg","IMG_20251117_102148_576.jpg"] },
+  { title:"I am gonna put in real life photo of us!❤❤😁😁", photos:["RobloxScreenShot20251101_134405242.png","RobloxScreenShot20251027_224548770.png","RobloxScreenShot20251019_105820779.png","RobloxScreenShot20250921_222611025.png","RobloxScreenShot20251027_223532820.png"] },
+  { title:"Album 5: My Birthday Wish 🎂", photos:[], video:"lv_0_20251117114753.mp4" },
+  { title:"Our Vows 💍", vows:true },
+  { title:"My Essay 📝", essay:true }
+];
+
+function loadAlbum(i){
+  albumTitle.style.opacity="0";
+  albumContainer.style.opacity="0";
+  setTimeout(()=>{
+    albumContainer.innerHTML="";
+    albumTitle.textContent=albums[i].title;
+
+    if(albums[i].photos&&albums[i].photos.length){
+      albums[i].photos.forEach(src=>{ albumContainer.innerHTML+=`<div class="photo"><img src="${src}"></div>`; });
+    }else if(albums[i].video){
+      albumContainer.innerHTML=`<video controls><source src="${albums[i].video}" type="video/mp4"></video><p style="margin-top:12px;opacity:.85;">🎶 I love you just the way you are 💗</p>`;
+    }else if(albums[i].vows){
+      albumContainer.innerHTML=`
+        <div id="vowWrapper">
+          <div class="vowBox">
+            <div id="vowTitle">His Vows 💗</div>
+To my girlfriend and soon to be wife, natnatottt
+
+I promise that I would listen to you everytime,
+I promise that I will love you for all my heart,
+I promise that nothing is gonna break us,
+I promise to set foot on our relationship no matter what it is,
+and I also promise to take care of you for the rest of my years here on earth, and shall take care of you in the afterlife, dance between lights on the streets, holding hands when raining, and gaze at the stars while eating cookies surrounded by pillows.
+
+I Jibii, vows to never brake any more of my said promises and shall soon marry my gorgeous girlfriend natnatott
+To my soon to be husband, jeijei
+Standing here with you facing in front of each other and loving one another. I love you, you are my greatest support, my best friend, and the love of my life. From the moment I met you, my life had more meaning to it, you've also brought more joy and color into my life that I thought wasn't possible.
+
+          </div>
+
+          <div class="vowBox" style="margin-top:0px;">
+            <div id="vowTitle">Her Vows 💞</div>
+I know life won't always be easy, but I promise to always be by your side no matter what even if we have our ups and downs I promise to stick with you forever, to cherish every moment we share, to grow old with you with love and understanding, and care every day, and to never stop showing you how much you mean to me.
+I vow to grow alongside you, to learn from you, and to challenge you to become the best version of yourself. I will support your dreams and passions, and together, we will create a life filled with purpose and meaning.
+
+I promise to lovelovelovee youu always, I love you
+
+          </div>
+        </div>`;
+    }else if(albums[i].essay){
+      albumContainer.innerHTML=`
+        <div id="essayBox" contenteditable="true">Happy 17th Birthday mybaby damolagg, you are gana evolve naa aaahhh, I just want you to know that everything you do makes me proud, everytime you smile make me smile too, and I know everytime you laugh makes the world better, a little bit corny but it‘s cute.
+
+Thank you mybaby for being there sa lahat-lahat ng mga ginagawa ko na kahit makulit ako minsan ay lagi ka pa ring nandiyan at hindi nag sasawa, I‘m so glad that I made a friend like rahhh yung sa roblox ngay bebii to introduce me to such an angel like you, I am so very very veryy glad to be on the same game and server with you that time, I admire you a lot. and you are the one I look up to.I may not say it a thousand times or very often but you mybabyy is the bestt girlfriendd a jibii can have!!!♥️♥️
+
+I am so proud of you mybabyy natnatt, I know we have pur ups and downs, but it‘s normal and the important part is we are happily together. I lovelovelovelovelovee youuu sososooo muchmuchmuchmuchh mybabyy gandaa kooo, and za tagalog ayyyy mahal na mahal na mahal na mahal na mahal na mahal na mahal na mahal na mahal na mahal na mahal na mahal na mahallll naaaa mahalllllll kitaaa myyyyyy Nathalia Kassandra Delos Reyes Sarmiento
+</div>`;
+    }
+
+    albumTitle.style.opacity="1";
+    albumContainer.style.opacity="1";
+  },400);
+}
+
+nextBtn.addEventListener("click",()=>{ albumIndex=(albumIndex+1)%albums.length; loadAlbum(albumIndex); });
+
+const canvas=document.getElementById("confettiCanvas");
+const ctx=canvas.getContext("2d");
+function setCanvasSize(){ canvas.width=innerWidth;canvas.height=innerHeight; }
+setCanvasSize(); window.addEventListener("resize",setCanvasSize);
+let confetti=[];
+for(let i=0;i<150;i++){ confetti.push({x:Math.random()*canvas.width,y:Math.random()*-canvas.height,s:Math.random()*6+4,c:`hsl(${Math.random()*360},100%,70%)`,sp:Math.random()*3+2}); }
+function confettiDraw(){ ctx.clearRect(0,0,canvas.width,canvas.height); confetti.forEach(p=>{ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,p.s,p.s);}); }
+function confettiUpdate(){ confetti.forEach(p=>p.y+=p.sp); }
+function createHearts(){ for(let i=0;i<14;i++){ let h=document.createElement("div"); h.className="heart"; h.textContent="❤️"; h.style.left=Math.random()*100+"vw"; h.style.animationDelay=Math.random()*4+"s"; h.style.fontSize=(20+Math.random()*25)+"px"; document.getElementById("hearts").appendChild(h); }}
+createHearts();
+
+circleBtn.addEventListener("click",()=>{
+  playSong();
+  circleBtn.classList.add("expand");
+  circleBtn.disabled=false;
+  intro.style.pointerEvents="auto";
+
+  setTimeout(()=>intro.style.opacity="0",200);
+  setTimeout(()=>{ intro.style.display="none"; main.style.opacity="1"; loadAlbum(0); },1500);
+
+  let frames=0;
+  let confettiInterval=setInterval(()=>{ frames++; confettiUpdate(); confettiDraw(); if(frames>220){ clearInterval(confettiInterval); ctx.clearRect(0,0,canvas.width,canvas.height); } },16);
+});
+
+window.addEventListener('keydown',(e)=>{ if(e.key>='1'&&e.key<=String(albums.length)){ albumIndex=Number(e.key)-1; loadAlbum(albumIndex); }});
+</script>
+
+</body>
+</html>
